@@ -1,0 +1,27 @@
+# Estate gate for the cryptopals workbench: 2200 lines of std-only
+# crypto exercises with 56 integration tests. Tier b until the measured
+# coverage is known; the pin is crypto-primitives' git dep, so a broken
+# primitive upstream shows up here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: "0 6 1 * *" # monthly bitrot
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@6e0acc0537212dcccae9e94225f7ed700facb116
+    with:
+      tier: b
+      all-features: true
